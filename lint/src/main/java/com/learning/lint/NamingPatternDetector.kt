@@ -15,15 +15,41 @@ import org.jetbrains.uast.UClass
  * that checks whether class names in Java/Kotlin files
  * follow the CamelCase naming convention.
  */
+
 @Suppress("UnstableApiUsage")
 class NamingPatternDetector  : Detector(), Detector.UastScanner {
+
+    /*
+    UastScanner (Detector.UastScanner) is one of the scanner interfaces in a Lint Detector.
+    UAST stands for Unified Abstract Syntax Tree, which allows analyzing
+    both Kotlin and Java files at the same time.
+
+    Besides UastScanner, other scanners you can use are:
+    - XmlScanner: For XML files such as layouts and drawables.
+    - ClassScanner: For compiled bytecode.
+    - BinaryResourceScanner: For binary resources such as images.
+    - ResourceFolderScanner: For resource folders such as values, drawable, xml, etc.
+    - GradleScanner: For Gradle files such as build.gradle or settings.gradle.
+    - OtherFileScanner: For ProGuard, text, YAML, and other files.
+    */
+
     companion object {
+
+        /*
+        id: Unique identifier used for @SuppressLint warnings, etc.
+        briefDescription: Short description shown in the IDE warning dialog.
+        explanation: Full description of the issue and how to fix it; supports Markdown such as `monospace`, *italic*, and **bold**.
+        category: Issue category type.
+        priority: Priority level of the issue, ranging from 0 to 10.
+        severity: Importance level of the issue: IGNORE, INFORMATIONAL, WARNING, ERROR, or FATAL.
+        implementation: Specifies the Detector class and the scope of files to inspect.
+        */
         val ISSUE_NAMING_PATTERN: Issue = Issue.create(
             id = "NamingPattern",
-            briefDescription = "Penulisan nama class harus menggunakan CamelCase.",
+            briefDescription = "Class names should use CamelCase.",
             explanation = """
-                  Tulis nama class dengan menggunakan CamelCase.
-                  Lihat contoh yang benar di https://google.github.io/styleguide/javaguide.html#s5.3-camel-case 
+                  Write class names using CamelCase.
+                  See valid examples at https://google.github.io/styleguide/javaguide.html#s5.3-camel-case
                    """,
             category = Category.CORRECTNESS,
             priority = 6,
@@ -44,7 +70,7 @@ class NamingPatternDetector  : Detector(), Detector.UastScanner {
                     context.report(
                         ISSUE_NAMING_PATTERN, node,
                         context.getNameLocation(node),
-                        "Penulisan nama class harus menggunakan CamelCase."
+                        "Class names should use CamelCase."
                     )
                 }
             }
